@@ -29,7 +29,7 @@ Kendi başınıza tekrar ederken bu sırayı izleyin.
 
 ## 04.MiniWebApi
 
-1. `Program.cs` — bölüm bölüm okuyun (Builder → DI → Pipeline → Endpoints)
+1. `Program.cs` — bölüm bölüm okuyun (Builder → DI → Pipeline → Controllers)
 2. `Services/` — kayıtların karşılığı
 3. Swagger → `api/ders/di/*` endpoint'lerini art arda çağırın
 4. `Mapping/ProductProfile.cs` — AutoMapper

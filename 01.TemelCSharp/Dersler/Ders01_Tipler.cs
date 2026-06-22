@@ -17,8 +17,13 @@ public static class Ders01_Tipler
         Console.WriteLine();
 
         // Açık tip belirtme — okunabilirlik için tercih edilir
+
+        // int y = null ;   // hata verir  
+        // int? xy = null; //  Nullable int (değer atanmamış olabilir)
+        
+
         int yas = 22;
-        string ad = "Ayşe";
+       string ad = "Ayşe";
         bool aktifMi = true;
         decimal maas = 18500.50m; // m suffix: decimal için zorunlu
 
@@ -31,7 +36,7 @@ public static class Ders01_Tipler
 
         // Nullable — değer atanmamış olabilir
         int? opsiyonelNot = null;
-        opsiyonelNot = 85;
+        //opsiyonelNot = 85;
         Console.WriteLine($"Nullable(OLABİLİR DE OLMAYABİLİR DE) not: {(opsiyonelNot.HasValue ? opsiyonelNot.Value : "henüz girilmedi")}");
 
         // Sabit (const) — derleme zamanında bilinen, değişmez değer

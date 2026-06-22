@@ -6,11 +6,10 @@
 //   2) builder.Services → DI kayıtları (Singleton / Scoped / Transient)
 //   3) var app = builder.Build() → uygulamayı oluştur
 //   4) Middleware pipeline (Swagger, HTTPS vb.)
-//   5) app.MapGet / MapGroup → endpoint'ler (Minimal API)
+//   5) app.MapControllers() → Controller tabanlı API route'ları
 //   6) app.Run() → sunucuyu başlat
 // ============================================================================
 
-using MiniWebApi.Endpoints;
 using MiniWebApi.Interfaces;
 using MiniWebApi.Mapping;
 using MiniWebApi.Services;
@@ -42,7 +41,7 @@ builder.Services.AddTransient<ITransientLifetimeService, TransientLifetimeServic
 // AutoMapper — Profile sınıflarını tarar
 builder.Services.AddAutoMapper(typeof(ProductProfile));
 
-builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddControllers();
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new() { Title = "Stajyer .NET Rehberi API", Version = "v1" });
@@ -63,14 +62,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// ===== BÖLÜM 5: Endpoint'ler =====
-app.MapGet("/", () => Results.Redirect("/swagger"))
-    .ExcludeFromDescription();
-
-app.MapHealthEndpoints();
-app.MapOopEndpoints();
-app.MapDiEndpoints();
-app.MapProductEndpoints();
+// ===== BÖLÜM 5: Controller'lar =====
+app.MapControllers();
 
 // ===== BÖLÜM 6: Sunucuyu çalıştır =====
 app.Run();

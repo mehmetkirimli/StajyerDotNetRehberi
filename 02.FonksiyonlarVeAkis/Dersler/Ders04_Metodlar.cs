@@ -24,8 +24,14 @@ public static class Ders04_Metodlar
 
         try
         {
-            int sonuc = Bol(10, 0);
+            int sonuc = Bol(10, 2);
             Console.WriteLine(sonuc);
+
+
+            while (true) 
+            {
+                Console.WriteLine("hayat");
+            }
         }
         catch (DivideByZeroException ex)
         {

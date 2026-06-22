@@ -1,6 +1,6 @@
 # Stajyer .NET Rehberi
 
-C# ve .NET 8 öğrenimi için **4 projeli** örnek solution. Basitten zora: console ile dil temelleri → OOP → Minimal Web API, DI ve AutoMapper.
+C# ve .NET 8 öğrenimi için **4 projeli** örnek solution. Basitten zora: console ile dil temelleri → OOP → Web API (Controller), DI ve AutoMapper.
 
 ## Gereksinimler
 
@@ -24,7 +24,7 @@ Visual Studio: `StajyerDotNetRehberi.sln` dosyasını açın.
 | 01 | `01.TemelCSharp` | Console | Tipler, if/switch, döngüler |
 | 02 | `02.FonksiyonlarVeAkis` | Console | Metodlar, validasyon |
 | 03 | `03.OopVeYapilar` | Console | Class, interface, polymorphism |
-| 04 | `04.MiniWebApi` | Web API | Program.cs, DI, lifecycle, Swagger, AutoMapper |
+| 04 | `04.MiniWebApi` | Web API | Program.cs, Controller'lar, DI, lifecycle, Swagger, AutoMapper |
 
 ## Çalıştırma
 

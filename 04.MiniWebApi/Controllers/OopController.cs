@@ -1,3 +1,17 @@
+// ============================================================================
+// OopController — INotifier demo (03.OopVeYapilar ile karşılaştırın)
+// ============================================================================
+// 03'te: INotifier notifier = new EmailNotifier();  → elle new
+// 04'te: constructor'a INotifier gelir              → DI container verir
+//
+// İki endpoint bilinçli olarak farklı inject eder:
+//   /bildirim     → INotifier  (varsayılan kanal — Program.cs'te EmailNotifier kayıtlı)
+//   /bildirim-sms → SmsNotifier (her zaman SMS — concrete tip ile zorunlu seçim)
+//
+// EmailNotifier burada görünmez; INotifier isteyince container EmailNotifier üretir.
+// Ödev: Program.cs'te INotifier kaydını SmsNotifier yapın → /bildirim SMS döner.
+// ============================================================================
+
 using Microsoft.AspNetCore.Mvc;
 using MiniWebApi.Interfaces;
 using MiniWebApi.Services;
@@ -9,7 +23,10 @@ namespace MiniWebApi.Controllers;
 [Tags("Ders — OOP")]
 public class OopController : ControllerBase
 {
+    // INotifier = sözleşme. Gerçek sınıf Program.cs'teki AddScoped<INotifier, ...> ile belirlenir.
     private readonly INotifier _notifier;
+
+    // SmsNotifier = somut sınıf. Aynı anda hem varsayılan kanal hem SMS istendiğinde kullanılır.
     private readonly SmsNotifier _sms;
 
     public OopController(INotifier notifier, SmsNotifier sms)
@@ -18,7 +35,7 @@ public class OopController : ControllerBase
         _sms = sms;
     }
 
-    /// <summary>03.OopVeYapilar'daki INotifier — bu kez DI ile inject edildi</summary>
+    /// <summary>Varsayılan bildirim kanalı (şu an E-posta — INotifier → EmailNotifier kaydı)</summary>
     [HttpGet("bildirim")]
     public IActionResult Bildirim()
     {
@@ -26,7 +43,7 @@ public class OopController : ControllerBase
         return Ok(new { _notifier.KanalAdi, mesaj });
     }
 
-    /// <summary>SmsNotifier ayrı kayıt — concrete tip ile çözümleme</summary>
+    /// <summary>SMS kanalı — INotifier değil, doğrudan SmsNotifier inject edildi</summary>
     [HttpGet("bildirim-sms")]
     public IActionResult BildirimSms()
     {

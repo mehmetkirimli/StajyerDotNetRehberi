@@ -30,7 +30,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
 
 builder.Services.AddScoped<IProductService, ProductService>();
+
+// --- Bildirim servisleri (OopController demo) ---
+// INotifier isteyen her yere varsayılan olarak EmailNotifier gider.
+// EmailNotifier'ı controller'da yazmıyoruz; interface üzerinden çalışıyoruz (gevşek bağlılık).
 builder.Services.AddScoped<INotifier, EmailNotifier>();
+
+// SmsNotifier ayrıca somut tip olarak da kayıtlı — /api/ders/oop/bildirim-sms bunu kullanır.
+// Aynı interface'in iki implementasyonunu aynı anda kullanmak için concrete inject gerekir.
 builder.Services.AddScoped<SmsNotifier>();
 
 // Lifecycle demo servisleri — her biri farklı lifetime

@@ -3,7 +3,7 @@ using MiniWebApi.Interfaces;
 namespace MiniWebApi.Services;
 
 /// <summary>
-/// DI container'a kayıtlı ikinci notifier — endpoint'te manuel çözülür (demo).
+/// İkinci bildirim kanalı. INotifier varsayılanı değil; OopController'da SmsNotifier olarak ayrı inject edilir.
 /// </summary>
 public class SmsNotifier : INotifier
 {

@@ -20,10 +20,11 @@ public static class Ders01_Tipler
 
         // int y = null ;   // hata verir  
         // int? xy = null; //  Nullable int (değer atanmamış olabilir)
-        
+
+        //Bu derste int, string, bool ve decimal tiplerini göreceğiz.
 
         int yas = 22;
-       string ad = "Ayşe";
+        string ad = "Ayşe";
         bool aktifMi = true;
         decimal maas = 18500.50m; // m suffix: decimal için zorunlu
 
